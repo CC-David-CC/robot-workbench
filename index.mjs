@@ -504,7 +504,7 @@ export function mount(host) {
         previous?.sha256 ?? null, {signal, previousRevision: previous?.acceptedRevision ?? null});
       if (signal.aborted || ticket !== generation || !ctx.valid()) return;
       const sha256 = await bytesToHash(bytes);
-      if (workspace && (written.sha256 !== sha256 || !written.acceptedRevision)) {
+      if (workspace && (written.sha256 !== sha256 || (!ctx.files.temporary && !written.acceptedRevision))) {
         throw Error('Files could not confirm the saved revision. Your edits remain open.');
       }
       if (signal.aborted || ticket !== generation || !ctx.valid()) return;
