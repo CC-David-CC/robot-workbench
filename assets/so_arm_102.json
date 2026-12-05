@@ -1,0 +1,132 @@
+{
+ "id": "so_arm_102",
+ "title": "SO-ARM102",
+ "kind": "arm",
+ "units": {
+  "length": "metre",
+  "angle": "radian",
+  "up_axis_in_glb": "Y"
+ },
+ "grounded_y": 0.0,
+ "joints": [
+  {
+   "name": "base_to_link1",
+   "node": "base_to_link1",
+   "type": "revolute",
+   "axis": [
+    -3.48927236311e-15,
+    -1.38855301773e-17,
+    -1.0
+   ],
+   "lower": -3.07177948351,
+   "upper": 3.07177948351,
+   "unit": "radian",
+   "parent": "base_link",
+   "child": "link1_1"
+  },
+  {
+   "name": "link1_to_link2",
+   "node": "link1_to_link2",
+   "type": "revolute",
+   "axis": [
+    3.7576779295e-14,
+    -1.0,
+    3.11848821907e-14
+   ],
+   "lower": -2.32128790515,
+   "upper": 1.58824961931,
+   "unit": "radian",
+   "parent": "link1_1",
+   "child": "link2_1"
+  },
+  {
+   "name": "link2_to_link3",
+   "node": "link2_to_link3",
+   "type": "revolute",
+   "axis": [
+    5.4643524894999884e-08,
+    -0.9999999999999978,
+    3.714476739529992e-08
+   ],
+   "lower": -1.57079632679,
+   "upper": 2.67035375555,
+   "unit": "radian",
+   "parent": "link2_1",
+   "child": "link3_1"
+  },
+  {
+   "name": "link3_to_link4",
+   "node": "link3_to_link4",
+   "type": "revolute",
+   "axis": [
+    -5.2161191762899895e-08,
+    0.999999999999998,
+    -3.4198437135399934e-08
+   ],
+   "lower": -1.72787595947,
+   "upper": 1.69296937443,
+   "unit": "radian",
+   "parent": "link3_1",
+   "child": "link4_1"
+  },
+  {
+   "name": "link4_to_link5",
+   "node": "link4_to_link5",
+   "type": "revolute",
+   "axis": [
+    -0.9999999999999989,
+    -4.9039876445099946e-08,
+    1.4048206692199984e-10
+   ],
+   "lower": -2.87979326579,
+   "upper": 2.84488668075,
+   "unit": "radian",
+   "parent": "link4_1",
+   "child": "link5_1"
+  },
+  {
+   "name": "clamp1",
+   "node": "clamp1",
+   "type": "prismatic",
+   "axis": [
+    -5.216125075419988e-08,
+    0.9999999999999978,
+    4.50838078171999e-08
+   ],
+   "lower": 0.0,
+   "upper": 0.0415,
+   "unit": "metre",
+   "parent": "link5_1",
+   "child": "clamp1_1"
+  },
+  {
+   "name": "clamp2",
+   "node": "clamp2",
+   "type": "prismatic",
+   "axis": [
+    -4.903987349199989e-08,
+    0.9999999999999978,
+    4.7342086936199896e-08
+   ],
+   "lower": -0.0415,
+   "upper": 3.46944695195e-17,
+   "unit": "metre",
+   "parent": "link5_1",
+   "child": "clamp2_1"
+  }
+ ],
+ "parts": [
+  "base_link",
+  "link1_1",
+  "link2_1",
+  "link3_1",
+  "link4_1",
+  "link5_1",
+  "clamp1_1",
+  "clamp2_1"
+ ],
+ "source": "https://github.com/roboninecom/SO-ARM-102",
+ "commit": "b7f1f9749f2bc988b558ddee7e83e35a5f25a468",
+ "licence": "Apache-2.0",
+ "authors": "Robonine"
+}
