@@ -380,7 +380,7 @@ export function mount(host) {
     };
   }
 
-  async function restore(document, nextBinding, ticket = ++generation) {
+  async function restore(document, nextBinding, ticket = ++generation, relinked = false) {
     if (document?.version !== 1 || !document.robot || !document.joints ||
         (document.tool && (!finiteVector(document.tool.position) || typeof document.tool.node !== 'string')) ||
         (document.target && (!finiteVector(document.target.position) || typeof document.target.name !== 'string'))) {
@@ -413,10 +413,12 @@ export function mount(host) {
       binding = nextBinding;
       waitingProject = null;
       syncBinding();
-      savedEdit = ++edit;
+      edit++;
+      savedEdit = relinked ? edit - 1 : edit;
       controlsPanel();
       fit();
-      notify('Pose restored' + (binding ? ' · ' + binding.path.split('/').at(-1) : ''));
+      notify(relinked ? 'Asset relinked · Save to update the project.' :
+        'Pose restored' + (binding ? ' · ' + binding.path.split('/').at(-1) : ''));
     } catch (error) {
       if (ticket !== generation || signal.aborted) return;
       waitingProject = {document, binding: nextBinding};
@@ -442,7 +444,7 @@ export function mount(host) {
     if (!picked || ticket !== generation || signal.aborted) return;
     if (relink && waitingProject) {
       const {document, binding: pendingBinding} = waitingProject;
-      await restore({...document, board: picked.ref}, pendingBinding, ticket);
+      await restore({...document, board: picked.ref}, pendingBinding, ticket, true);
     } else {
       await replaceBoard(picked.ref, picked.file.data, {relink, ticket});
     }
@@ -454,7 +456,7 @@ export function mount(host) {
     if (!picked || ticket !== generation || signal.aborted) return;
     if (relink && waitingProject) {
       const {document, binding: pendingBinding} = waitingProject;
-      await restore({...document, robot: picked.ref}, pendingBinding, ticket);
+      await restore({...document, robot: picked.ref}, pendingBinding, ticket, true);
       return;
     }
     const next = await parseRig(new Uint8Array(picked.file.data).buffer);
@@ -504,7 +506,8 @@ export function mount(host) {
         previous?.sha256 ?? null, {signal, previousRevision: previous?.acceptedRevision ?? null});
       if (signal.aborted || ticket !== generation || !ctx.valid()) return;
       const sha256 = await bytesToHash(bytes);
-      if (workspace && (written.sha256 !== sha256 || (!ctx.files.temporary && !written.acceptedRevision))) {
+      if (workspace && (written.sha256 !== sha256 || written.bytes !== bytes.byteLength ||
+          (written.acceptedRevision != null && (typeof written.acceptedRevision !== 'string' || !written.acceptedRevision)))) {
         throw Error('Files could not confirm the saved revision. Your edits remain open.');
       }
       if (signal.aborted || ticket !== generation || !ctx.valid()) return;
